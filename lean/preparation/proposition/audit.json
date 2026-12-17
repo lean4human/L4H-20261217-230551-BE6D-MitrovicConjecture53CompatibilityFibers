@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural n includes zero and one. Both carriers have a unique listing, and the finite empty order is explicitly recognized in the paper on p. 6.",
+      "clause": "finite-posets-and-listings",
+      "conclusion": "Relabeling preserves both cardinalities being compared, so a proof or a counterexample on Fin n answers the same universal question on all finite carriers.",
+      "definitions": "Transport the order along any bijection e : Fin n ≃ P. A listing of P is then uniquely e composed with a permutation of Fin n. This transport conjugates automorphisms and preserves compatibility for each cut set.",
+      "dependencies": "Fin n, Equiv.Perm (Fin n), IsPartialOrder and the compatibility and counting definitions in Target.lean.",
+      "hypotheses": "IsPartialOrder requires reflexivity, transitivity and antisymmetry. There is no connectedness, pattern avoidance, reversing-listing or size hypothesis.",
+      "nonvacuity": "Every Fin n has the identity permutation. Equality of labels is a partial order on every Fin n, and all finite partial orders can be transported to one of these carriers.",
+      "quantifiers": "The outer binders range over every natural n, every relation r on Fin n, and every proof that r is a partial order. Listing filters range over all Equiv.Perm (Fin n).",
+      "scope_and_credit": "The finite scope comes from Mitrović’s finite-poset and listing definitions on pp. 2 and 5 and the n! count in the paragraph immediately preceding Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n = 0 there are no positions or cuts and there is one empty decomposition. With n = 1 the empty cut set gives one singleton block. For n ≥ 1 the empty cut set gives the whole listing and the full cut set gives singleton blocks.",
+      "clause": "compositions-and-blocks",
+      "conclusion": "For positive n, taking successive lengths between sorted cuts and the two ends inverts the paper’s partial-sum map. Each induced block contains exactly the entries in the corresponding consecutive segment.",
+      "definitions": "A Lean cut c follows zero-based position c, so paper border c+1 is the corresponding one-based partial sum. Equality of the tests i ≤ c and j ≤ c at all chosen cuts is exactly membership in the same consecutive interval. BlockPosition is the anchor’s interval. InducedBlock uses listing.symm to select precisely its entries, and BlockListing restricts the bijection with its inverse.",
+      "dependencies": "Mitrovic53Cuts, Mitrovic53SameBlock, Mitrovic53BlockPosition, Mitrovic53InducedBlock and Mitrovic53BlockListing. The block correspondence uses the two inverse laws of Equiv.",
+      "hypotheses": "A listing is arbitrary and bijective. A selected cut is internal and therefore cannot create a zero-length block.",
+      "nonvacuity": "Every anchor lies in its own block. Every nonempty block has an anchor. Repeated anchors in one block impose the same check.",
+      "quantifiers": "A cut set can contain any subset of the n−1 internal positions. SameBlock compares two positions at every selected cut. The anchor a ranges over positions when the blocks are checked.",
+      "scope_and_credit": "Mitrović defines listings, compositions and the partial-sum bijection on p. 2 and uses the resulting border points in §3.1, pp. 8–9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty listing has no anchor. Singleton blocks have no strictly ordered pair. In a nonempty listing with no cuts the condition is exactly that the entire listing is a linear extension.",
+      "clause": "linear-extension-compatibility",
+      "conclusion": "A cut set belongs to CompatibleCuts exactly when its composition belongs to Comp(P, ω). Every pair in a block is checked, including nonadjacent pairs. Across distinct blocks there is no order condition.",
+      "definitions": "BlockListing evaluates the restriction of the listing. Applying r to the later entry first tests precisely the reversed weak-order pair forbidden in the definition of linear extension on p. 5.",
+      "dependencies": "Mitrovic53BlockPosition and Mitrovic53BlockListing give the restricted listing. Mathlib.Data.Fintype.Powerset provides the finite universe of cut sets. Classical.decPred supplies predicate decisions without restricting r.",
+      "hypotheses": "The enclosing target supplies the partial order. Bijectivity ensures entries at strictly ordered positions are distinct, so the weak-order test introduces no diagonal exclusions.",
+      "nonvacuity": "The all-singleton decomposition is always compatible. A reversed two-element chain fails the check with no cuts and passes with its one available cut.",
+      "quantifiers": "For every block anchor and every pair of positions i and j in that block, strict positional order i < j implies the later entry is not below the earlier entry. CompatibleCuts filters the universe of all cut sets by that predicate.",
+      "scope_and_credit": "The criterion is Mitrović’s p. 5 linear extension applied to §3.1’s consecutive induced subposets on pp. 8–9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton posets have one automorphism each. For an antichain all n! permutations pass.",
+      "clause": "order-automorphisms",
+      "conclusion": "The cardinality is A(P). Postcomposition preserves compatible cuts, and two automorphisms acting the same way on one listing coincide by surjectivity. Every orbit thus has A(P) listings and lies in one fiber.",
+      "definitions": "The predicate r (f x) (f y) ↔ r x y is preservation and reflection of the given order. Equiv.Perm supplies bijectivity.",
+      "dependencies": "Mathlib.Data.Fintype.Perm supplies the finite universe of permutations. Finset.filter counts each qualifying permutation once.",
+      "hypotheses": "The same r defines the partial order and the compatibility predicate. No possible permutation of positions is counted as an order automorphism unless it passes this relation test on elements.",
+      "nonvacuity": "The identity preserves and reflects every relation, so A(P) is positive.",
+      "quantifiers": "The filter ranges over every permutation f and requires the biconditional on every ordered pair x, y of elements.",
+      "scope_and_credit": "The observation immediately before Conjecture 5.3 on p. 24 gives the automorphism action and the lower bound A(P) ≤ l_i.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 or n = 1 the image is {1}. For an antichain there is one family and one fiber of size n!. For a two-element chain the two listings have different families and both fiber sizes are one.",
+      "clause": "compatibility-fibers-and-sizes",
+      "conclusion": "Every distinct family A_i occurs among the representatives. Equal cardinalities from different fibers collapse in the image, which preserves their minimum. The equivalence relation uses equality of the full families.",
+      "definitions": "Fiber is the preimage of one compatible-cut family, and its cardinality is the source multiplicity l_i. FiberSizes takes the image of these cardinalities over all representatives.",
+      "dependencies": "Mitrovic53CompatibleCuts, finite permutation enumeration and the Mathlib Finset filter, cardinality, image and membership operations.",
+      "hypotheses": "All compatibility sets come from the same order and the same global composition-to-cut bijection.",
+      "nonvacuity": "A representative lies in its own fiber. The nonemptiness proof uses the size of the identity listing’s fiber and membership of that identity in the permutation universe.",
+      "quantifiers": "Every listing serves as a possible representative, and the fiber filter checks every listing for equality to the representative’s complete set of compatible cuts.",
+      "scope_and_credit": "These are exactly the A_i and l_i introduced in the paragraph immediately preceding Conjecture 5.3 on p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, natural subtraction gives Fin (0−1) = Fin 0. The empty cut set is the unique compatible composition by the empty-sum convention. The unique listing has fiber size one and the unique automorphism makes the equality 1 = 1. At n = 1 there is one singleton composition and again 1 = 1. If the paper’s composition notation is read for positive n only, the extra empty case is tautological and changes neither direction of the answer.",
+      "clause": "universal-equality",
+      "conclusion": "This states A(P) = min_i l_i as in Conjecture 5.3. The cited Trureturing result has type ¬ claim, where claim compares these same counts and the reported witness has values 4 and 8 respectively.",
+      "definitions": "The left side counts all order automorphisms. The right side applies Finset.min' to the set of realized fiber sizes with its explicit nonempty witness.",
+      "dependencies": "Mitrovic53Automorphisms, Mitrovic53FiberSizes, Mitrovic53FiberSizesNonempty and Mathlib.Data.Finset.Max. The Trureturing reference is independent credit for the disproof. The frozen target has only its three Mathlib imports.",
+      "hypotheses": "Finiteness and the partial-order axioms are the only mathematical restrictions. The proof argument for min' follows from the identity and imposes no extra hypothesis.",
+      "nonvacuity": "There is at least one realized nonempty fiber at every n. The six-element poset in the cited statement has relations 0 < 4, 0 < 5, 1 < 3 and 2 < 3 between distinct elements, giving an in-scope instance where the counts differ.",
+      "quantifiers": "The equality is required on every finite partial order. Its negation can be established by exhibiting one finite partial order whose two counts differ.",
+      "scope_and_credit": "Conjecture 5.3 is stated by Stefan Mitrović in the cited 2025 version. Trureturing’s result is the later refutation at the fixed commit and lines cited in the catalog.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91554fcb3a107dc1f15f1268cb3417bca2322eae49bcc23937872eac3db53ea3",
+  "repository": "lean4human/L4H-20261217-230551-BE6D-MitrovicConjecture53CompatibilityFibers",
+  "reviewer_operation": "site-review-c-S29uSu7go5pjCZidQe-4OAmF3WZxMGQDVxYBiy9V8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The PDF identifies the source as Stefan Mitrović, Linear function of a poset, arXiv:2504.20975v1 (2025). Conjecture 5.3 and its preceding paragraph on p. 24 pose the universal equality, define the full compatibility families and their multiplicities, and establish the lower bound A(P) ≤ l_i for each i. The paper leaves equality as a conjecture. The Lean proposition retains the full scope and equality. Its empty case is witnessed directly, consistent with the paper’s recognition of the empty poset on p. 6. https://arxiv.org/pdf/2504.20975v1#page=24\n\nThe English catalog title, statement, definitions and source match the mathematical opening of the frozen README. The Chinese catalog title specifies the same minimum and identifies Conjecture 5.3. Its definitions, statement, references and source locators agree with the English and the original. Both state the equality for every finite poset with the same Comp(P, ω), indexed family and multiplicities. The statements and definitions rendered successfully with KaTeX 0.19.1. The frozen README’s problem-specific section is English. The Chinese problem title, statement and assumptions reviewed here are the actual supplied catalog-content.json values.\n\nThe catalog credits Stefan Mitrović and dates the source to 2025. The original version supports the registration kind open-question with the source form conjecture. The later prior-solution reference identifies Trureturing’s result at lines 193–198, which states ¬ claim. Its claim uses the same all-listings, all-compatible-cuts and fiber-minimum definitions. The imported compatibility source uses the same restricted listing and reversed-pair test. The witness consists of distinct dual three-element forks. The cited statement reports four automorphisms and minimum fiber size eight, so the catalog’s claim of at least two automorphism orbits in each fiber follows from the free action. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Poset/MitrovicConjectureFiveThreeRefutation.lean#L193-L198\n\nOther independently posed problems and research directions in the same version were observed. Conjecture 5.1. Does every reversing listing have nonzero Euler character for its compatibility family? The preceding existence question about a reversing listing with zero character is its negation. https://arxiv.org/html/2504.20975v1#S5.Thmtheorem1 Characterize the finite posets P for which Rev(P) is empty, equivalently Φ(P) = 0. https://arxiv.org/html/2504.20975v1#S5.p1 Deepen the relation between ζ and ζ₁, with a deletion–contraction recurrence for the linear polynomial l_P proposed as one route. https://arxiv.org/html/2504.20975v1#S5.p1 If Conjecture 5.1 fails, characterize the pairs (P, ω) with ω reversing and compatibility Euler character zero. https://arxiv.org/html/2504.20975v1#S5.p5 Find a power-sum expansion of L_P for posets outside the (2+2)-free class of Theorem 4.15. https://arxiv.org/html/2504.20975v1#S5.p6 Generalize the Schur-coefficient interpretation of Theorem 4.20, which assumes (2+1)-freeness. The paper leaves the generalized statement unspecified. https://arxiv.org/html/2504.20975v1#S5.p6 Theorem 5.2 is the source’s established observation that the zero test depends on the fe-vector. Its statement does not answer Conjecture 5.1. Conjecture 5.3 contains a single equality question.",
+  "source_digest": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5",
+  "target_id": "proposition"
+}

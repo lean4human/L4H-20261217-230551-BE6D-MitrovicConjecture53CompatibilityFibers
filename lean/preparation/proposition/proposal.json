@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be any finite poset with $n$ elements.",
+      "id": "finite-posets-and-listings",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Fin n → Fin n → Prop) [IsPartialOrder (Fin n) r],\n    (Mitrovic53Automorphisms r).card =\n      (Mitrovic53FiberSizes r).min' (Mitrovic53FiberSizesNonempty r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A composition of $n$ gives consecutive blocks of the specified positive lengths. It is compatible with a listing if each block is a linear extension of the subposet induced by its entries in their listed order. A composition can be represented by its internal cuts.",
+      "id": "compositions-and-blocks",
+      "lean_fragment": "/-- Internal cuts are indexed by the zero-based position they follow. -/\nabbrev Mitrovic53Cuts (n : ℕ) := Finset (Fin (n - 1))\n\ndef Mitrovic53SameBlock {n : ℕ} (cuts : Mitrovic53Cuts n) (i j : Fin n) : Prop :=\n  ∀ c ∈ cuts, (i.val ≤ c.val ↔ j.val ≤ c.val)\n\nabbrev Mitrovic53BlockPosition {n : ℕ} (cuts : Mitrovic53Cuts n) (a : Fin n) :=\n  {i : Fin n // Mitrovic53SameBlock cuts a i}\n\nabbrev Mitrovic53InducedBlock {n : ℕ} {α : Type u} (listing : Fin n ≃ α)\n    (cuts : Mitrovic53Cuts n) (a : Fin n) :=\n  {x : α // Mitrovic53SameBlock cuts a (listing.symm x)}\n\ndef Mitrovic53BlockListing {n : ℕ} {α : Type u} (listing : Fin n ≃ α)\n    (cuts : Mitrovic53Cuts n) (a : Fin n) :\n    Mitrovic53BlockPosition cuts a ≃ Mitrovic53InducedBlock listing cuts a where\n  toFun i := ⟨listing i.val, by simpa only [Equiv.symm_apply_apply] using i.property⟩\n  invFun x := ⟨listing.symm x.val, x.property⟩\n  left_inv i := Subtype.ext (listing.symm_apply_apply i.val)\n  right_inv x := Subtype.ext (listing.apply_symm_apply x.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is compatible with a listing if each block is a linear extension of the subposet induced by its entries in their listed order.",
+      "id": "linear-extension-compatibility",
+      "lean_fragment": "/-- Each consecutive block lists its induced order as a linear extension. -/\ndef Mitrovic53Compatible {n : ℕ} {α : Type u} (r : α → α → Prop)\n    (listing : Fin n ≃ α) (cuts : Mitrovic53Cuts n) : Prop :=\n  ∀ (a : Fin n) (i j : Mitrovic53BlockPosition cuts a), i.val < j.val →\n    ¬ r (Mitrovic53BlockListing listing cuts a j).val\n        (Mitrovic53BlockListing listing cuts a i).val\n\nnoncomputable def Mitrovic53CompatibleCuts {n : ℕ} (r : Fin n → Fin n → Prop)\n    (listing : Equiv.Perm (Fin n)) : Finset (Mitrovic53Cuts n) :=\n  @Finset.filter _ (Mitrovic53Compatible r listing) (Classical.decPred _) Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An order automorphism is a permutation that preserves and reflects the order.",
+      "id": "order-automorphisms",
+      "lean_fragment": "noncomputable def Mitrovic53Automorphisms {n : ℕ} (r : Fin n → Fin n → Prop) :\n    Finset (Equiv.Perm (Fin n)) :=\n  @Finset.filter _ (fun f => ∀ x y, r (f x) (f y) ↔ r x y) (Classical.decPred _) Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each listing $\\omega$, let $\\operatorname{Comp}(P,\\omega)$ be the set of compositions of $n$ compatible with $\\omega$. Let $\\mathcal{A}_1,\\ldots,\\mathcal{A}_k$ be the distinct sets that occur as $\\omega$ ranges over all listings of $P$. For each $i$, let $l_i$ be the number of listings $\\omega$ with $\\operatorname{Comp}(P,\\omega)=\\mathcal{A}_i$.",
+      "id": "compatibility-fibers-and-sizes",
+      "lean_fragment": "noncomputable def Mitrovic53Fiber {n : ℕ} (r : Fin n → Fin n → Prop)\n    (listing : Equiv.Perm (Fin n)) : Finset (Equiv.Perm (Fin n)) :=\n  @Finset.filter _ (fun other => Mitrovic53CompatibleCuts r other = Mitrovic53CompatibleCuts r listing)\n    (Classical.decPred _) Finset.univ\n\nnoncomputable def Mitrovic53FiberSizes {n : ℕ} (r : Fin n → Fin n → Prop) : Finset ℕ := by\n  classical\n  exact Finset.univ.image fun listing => (Mitrovic53Fiber r listing).card\n\ntheorem Mitrovic53FiberSizesNonempty {n : ℕ} (r : Fin n → Fin n → Prop) :\n    (Mitrovic53FiberSizes r).Nonempty :=\n  ⟨(Mitrovic53Fiber r (Equiv.refl _)).card,\n    Finset.mem_image.mpr ⟨_, Finset.mem_univ _, rfl⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the number $A(P)$ of order automorphisms of $P$ equal to $\\min_{1\\le i\\le k}l_i$ for every finite poset $P$?",
+      "id": "universal-equality",
+      "lean_fragment": "/-- Mitrović, Linear function of a poset, Conjecture 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Fin n → Fin n → Prop) [IsPartialOrder (Fin n) r],\n    (Mitrovic53Automorphisms r).card =\n      (Mitrovic53FiberSizes r).min' (Mitrovic53FiberSizesNonempty r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f52c94cdb0d5907f01e2973ed7eebf20b865287",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the comparison precise for every finite partial order. It encodes consecutive segments by cuts and counts listings with exactly the same compatible compositions.",
+      "credit": "Stefan Mitrović posed Conjecture 5.3 in Linear function of a poset (2025). Trureturing formalized a disproof using a six-element poset made of two disjoint dual forks. Its automorphism group has order four and its smallest fiber has eight listings.",
+      "motivation": "Relabeling a listing by an order automorphism preserves its compatible compositions. The conjecture asks whether there is always a fiber in which any two listings are related by such a relabeling.",
+      "statement": "Let $P$ be any finite poset with $n$ elements. For each listing $\\omega$, let $\\operatorname{Comp}(P,\\omega)$ be the set of compositions of $n$ compatible with $\\omega$. Let $\\mathcal{A}_1,\\ldots,\\mathcal{A}_k$ be the distinct sets that occur as $\\omega$ ranges over all listings of $P$. For each $i$, let $l_i$ be the number of listings $\\omega$ with $\\operatorname{Comp}(P,\\omega)=\\mathcal{A}_i$.\n\nIs the number $A(P)$ of order automorphisms of $P$ equal to $\\min_{1\\le i\\le k}l_i$ for every finite poset $P$?",
+      "title": "Mitrović’s Conjecture 5.3 on compatibility fibers"
+    },
+    "zh": {
+      "contribution": "Lean 陈述把所有有限偏序集上的比较写成一个命题。它用切分位置表示连续块，并统计相容有序分拆集合完全相同的列举。",
+      "credit": "Stefan Mitrović 在 2025 年的《偏序集的线性函数》中提出猜想 5.3。Trureturing 用一个由两个互为对偶的三元素叉形偏序集不交并成的六元素偏序集给出了形式化否证。该偏序集有四个序自同构，最小纤维有八个列举。",
+      "motivation": "用序自同构重新标记一个列举，会保留与它相容的有序分拆。这个猜想问的是，是否总能找到一个纤维，使其中任意两个列举都能通过这样的重新标记互相得到。",
+      "statement": "设 $P$ 是任意含 $n$ 个元素的有限偏序集。对每个列举 $\\omega$，令 $\\operatorname{Comp}(P,\\omega)$ 表示与 $\\omega$ 相容的 $n$ 的所有有序分拆组成的集合。当 $\\omega$ 遍历 $P$ 的所有列举时，设 $\\mathcal{A}_1,\\ldots,\\mathcal{A}_k$ 为出现的互不相同的集合。对每个 $i$，令 $l_i$ 表示满足 $\\operatorname{Comp}(P,\\omega)=\\mathcal{A}_i$ 的列举 $\\omega$ 的个数。\n\n对每个有限偏序集 $P$，其序自同构的个数 $A(P)$ 是否等于 $\\min_{1\\le i\\le k}l_i$？",
+      "title": "Mitrović 猜想 5.3：相容纤维的最小大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-230551-BE6D-MitrovicConjecture53CompatibilityFibers",
+  "review_scope": {
+    "boundary_cases": "At zero there is one empty listing, one empty cut set and no blocks. At one there is one listing and one singleton block. Both have one automorphism and one fiber of size one. For a two-element chain only the increasing listing admits the empty cut set, and both singleton fibers exist. For antichains every cut set is compatible with every listing.",
+    "correspondence": {
+      "conclusion": "The number of order automorphisms equals the size of a smallest compatibility fiber for every finite partial order. Proving the proposition affirms the source conjecture. An in-scope instance with unequal counts refutes it.",
+      "correspondence": "Transport any finite partial order to Fin n. Map paper border b to Lean zero-based cut b−1. This bijection preserves compatibility membership. It therefore preserves equality of entire families, their listing multiplicities and the minimum. The order transport also preserves automorphism count by conjugation.",
+      "definitions": "The listing and composition bijections are on p. 2, finite posets and linear extensions on p. 5, and compatibility and border points on pp. 8–9. The catalog references point to those printed pages, which coincide with PDF page numbers. https://arxiv.org/pdf/2504.20975v1#page=2 https://arxiv.org/pdf/2504.20975v1#page=5 https://arxiv.org/pdf/2504.20975v1#page=8",
+      "hypotheses": "Finite partial orders and arbitrary bijective listings. The definition checks linear extension on each induced block. The source conjecture has no additional order-theoretic hypotheses.",
+      "reviewer": "site-review-c-S29uSu7go5pjCZidQe-4OAmF3WZxMGQDVxYBiy9V8",
+      "scope": "BE6D covers the complete Conjecture 5.3 equality. The finite framing comes from the source’s definitions and the preceding n! count. The paper’s separate reversing-listing conjecture concerns Euler character, and its other research directions concern characterization, recurrence and symmetric-function expansions.",
+      "source_statement": "Stefan Mitrović, Linear function of a poset, arXiv:2504.20975v1 (2025), §5, p. 24, conjectures that for any poset P, A(P) equals the minimum of the multiplicities l_i of the distinct complete compatibility families of listings. https://arxiv.org/pdf/2504.20975v1#page=24"
+    },
+    "dependencies": "The target uses Mathlib.Data.Fintype.Perm, Mathlib.Data.Fintype.Powerset and Mathlib.Data.Finset.Max, plus local definitions for block membership, restricted listings, compatibility, fibers and the witness of nonemptiness. The fixed upstream disproof is a literature reference. This review checks the statement and its direction by reading the frozen sources.",
+    "domains": "n ranges over all naturals. r ranges over all relations Fin n → Fin n → Prop satisfying IsPartialOrder. Listings and automorphisms draw from all permutations of Fin n. Cut sets draw from all subsets of Fin (n−1).",
+    "nonvacuity": "The identity listing is in the permutation universe and in its own fiber. Taking all available cuts yields singleton blocks for positive n, so each compatibility family contains at least that cut set. The set of fiber sizes is finite, nonempty and contains only positive sizes.",
+    "preparer": "site-publication-9f52c94cdb0d5907f01e2973ed7eebf20b865287",
+    "reviewer": "site-review-c-S29uSu7go5pjCZidQe-4OAmF3WZxMGQDVxYBiy9V8",
+    "source_sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5",
+    "target_digest": "7f006a04dadadc5951991bd752d6a326e0fe44fb5929145ff5bef015786aa312"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefan Mitrović"
+    ],
+    "locator": "arXiv:2504.20975v1, Section 5, Conjecture 5.3 and preceding paragraph, p. 24",
+    "path": "README.md",
+    "prior_credit": "Stefan Mitrović stated Conjecture 5.3. Trureturing formalized its refutation using a six-element poset made of two disjoint dual forks. It has four automorphisms and its smallest compatibility fiber has eight listings.",
+    "revision": "9f52c94cdb0d5907f01e2973ed7eebf20b865287",
+    "sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5"
+  },
+  "source_digest": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5",
+  "sources": {
+    "README.md": {
+      "sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Finset.Max\n\nuniverse u\n\n/-- Internal cuts are indexed by the zero-based position they follow. -/\nabbrev Mitrovic53Cuts (n : ℕ) := Finset (Fin (n - 1))\n\ndef Mitrovic53SameBlock {n : ℕ} (cuts : Mitrovic53Cuts n) (i j : Fin n) : Prop :=\n  ∀ c ∈ cuts, (i.val ≤ c.val ↔ j.val ≤ c.val)\n\nabbrev Mitrovic53BlockPosition {n : ℕ} (cuts : Mitrovic53Cuts n) (a : Fin n) :=\n  {i : Fin n // Mitrovic53SameBlock cuts a i}\n\nabbrev Mitrovic53InducedBlock {n : ℕ} {α : Type u} (listing : Fin n ≃ α)\n    (cuts : Mitrovic53Cuts n) (a : Fin n) :=\n  {x : α // Mitrovic53SameBlock cuts a (listing.symm x)}\n\ndef Mitrovic53BlockListing {n : ℕ} {α : Type u} (listing : Fin n ≃ α)\n    (cuts : Mitrovic53Cuts n) (a : Fin n) :\n    Mitrovic53BlockPosition cuts a ≃ Mitrovic53InducedBlock listing cuts a where\n  toFun i := ⟨listing i.val, by simpa only [Equiv.symm_apply_apply] using i.property⟩\n  invFun x := ⟨listing.symm x.val, x.property⟩\n  left_inv i := Subtype.ext (listing.symm_apply_apply i.val)\n  right_inv x := Subtype.ext (listing.apply_symm_apply x.val)\n\n/-- Each consecutive block lists its induced order as a linear extension. -/\ndef Mitrovic53Compatible {n : ℕ} {α : Type u} (r : α → α → Prop)\n    (listing : Fin n ≃ α) (cuts : Mitrovic53Cuts n) : Prop :=\n  ∀ (a : Fin n) (i j : Mitrovic53BlockPosition cuts a), i.val < j.val →\n    ¬ r (Mitrovic53BlockListing listing cuts a j).val\n        (Mitrovic53BlockListing listing cuts a i).val\n\nnoncomputable def Mitrovic53CompatibleCuts {n : ℕ} (r : Fin n → Fin n → Prop)\n    (listing : Equiv.Perm (Fin n)) : Finset (Mitrovic53Cuts n) :=\n  @Finset.filter _ (Mitrovic53Compatible r listing) (Classical.decPred _) Finset.univ\n\nnoncomputable def Mitrovic53Automorphisms {n : ℕ} (r : Fin n → Fin n → Prop) :\n    Finset (Equiv.Perm (Fin n)) :=\n  @Finset.filter _ (fun f => ∀ x y, r (f x) (f y) ↔ r x y) (Classical.decPred _) Finset.univ\n\nnoncomputable def Mitrovic53Fiber {n : ℕ} (r : Fin n → Fin n → Prop)\n    (listing : Equiv.Perm (Fin n)) : Finset (Equiv.Perm (Fin n)) :=\n  @Finset.filter _ (fun other => Mitrovic53CompatibleCuts r other = Mitrovic53CompatibleCuts r listing)\n    (Classical.decPred _) Finset.univ\n\nnoncomputable def Mitrovic53FiberSizes {n : ℕ} (r : Fin n → Fin n → Prop) : Finset ℕ := by\n  classical\n  exact Finset.univ.image fun listing => (Mitrovic53Fiber r listing).card\n\ntheorem Mitrovic53FiberSizesNonempty {n : ℕ} (r : Fin n → Fin n → Prop) :\n    (Mitrovic53FiberSizes r).Nonempty :=\n  ⟨(Mitrovic53Fiber r (Equiv.refl _)).card,\n    Finset.mem_image.mpr ⟨_, Finset.mem_univ _, rfl⟩⟩\n\n/-- Mitrović, Linear function of a poset, Conjecture 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Fin n → Fin n → Prop) [IsPartialOrder (Fin n) r],\n    (Mitrovic53Automorphisms r).card =\n      (Mitrovic53FiberSizes r).min' (Mitrovic53FiberSizesNonempty r)\n",
+    "state": "preparing",
+    "target_digest": "7f006a04dadadc5951991bd752d6a326e0fe44fb5929145ff5bef015786aa312"
+  },
+  "target_id": "proposition"
+}

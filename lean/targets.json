@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f006a04dadadc5951991bd752d6a326e0fe44fb5929145ff5bef015786aa312",
-      "source": {
-        "revision": "9f52c94cdb0d5907f01e2973ed7eebf20b865287",
-        "path": "README.md",
-        "sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5",
-        "authors": [
-          "Stefan Mitrović"
-        ],
-        "locator": "arXiv:2504.20975v1, Section 5, Conjecture 5.3 and preceding paragraph, p. 24",
-        "prior_credit": "Stefan Mitrović stated Conjecture 5.3. Trureturing formalized its refutation using a six-element poset made of two disjoint dual forks. It has four automorphisms and its smallest compatibility fiber has eight listings."
-      },
       "reading": {
         "en": {
           "statement": "Let $P$ be any finite poset with $n$ elements. For each listing $\\omega$, let $\\operatorname{Comp}(P,\\omega)$ be the set of compositions of $n$ compatible with $\\omega$. Let $\\mathcal{A}_1,\\ldots,\\mathcal{A}_k$ be the distinct sets that occur as $\\omega$ ranges over all listings of $P$. For each $i$, let $l_i$ be the number of listings $\\omega$ with $\\operatorname{Comp}(P,\\omega)=\\mathcal{A}_i$.\n\nIs the number $A(P)$ of order automorphisms of $P$ equal to $\\min_{1\\le i\\le k}l_i$ for every finite poset $P$?",
@@ -35,7 +23,43 @@
           "title": "Mitrović 猜想 5.3：相容纤维的最小大小",
           "value": "序自同构在列举上自由作用，并保持相容有序分拆的全集。该猜想询问是否总存在恰由一个自同构轨道组成的纤维。在六元素反例中，每个纤维至少包含两个轨道。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At zero there is one empty listing, one empty cut set and no blocks. At one there is one listing and one singleton block. Both have one automorphism and one fiber of size one. For a two-element chain only the increasing listing admits the empty cut set, and both singleton fibers exist. For antichains every cut set is compatible with every listing.",
+        "correspondence": {
+          "conclusion": "The number of order automorphisms equals the size of a smallest compatibility fiber for every finite partial order. Proving the proposition affirms the source conjecture. An in-scope instance with unequal counts refutes it.",
+          "correspondence": "Transport any finite partial order to Fin n. Map paper border b to Lean zero-based cut b−1. This bijection preserves compatibility membership. It therefore preserves equality of entire families, their listing multiplicities and the minimum. The order transport also preserves automorphism count by conjugation.",
+          "definitions": "The listing and composition bijections are on p. 2, finite posets and linear extensions on p. 5, and compatibility and border points on pp. 8–9. The catalog references point to those printed pages, which coincide with PDF page numbers. https://arxiv.org/pdf/2504.20975v1#page=2 https://arxiv.org/pdf/2504.20975v1#page=5 https://arxiv.org/pdf/2504.20975v1#page=8",
+          "hypotheses": "Finite partial orders and arbitrary bijective listings. The definition checks linear extension on each induced block. The source conjecture has no additional order-theoretic hypotheses.",
+          "reviewer": "site-review-c-S29uSu7go5pjCZidQe-4OAmF3WZxMGQDVxYBiy9V8",
+          "scope": "BE6D covers the complete Conjecture 5.3 equality. The finite framing comes from the source’s definitions and the preceding n! count. The paper’s separate reversing-listing conjecture concerns Euler character, and its other research directions concern characterization, recurrence and symmetric-function expansions.",
+          "source_statement": "Stefan Mitrović, Linear function of a poset, arXiv:2504.20975v1 (2025), §5, p. 24, conjectures that for any poset P, A(P) equals the minimum of the multiplicities l_i of the distinct complete compatibility families of listings. https://arxiv.org/pdf/2504.20975v1#page=24"
+        },
+        "dependencies": "The target uses Mathlib.Data.Fintype.Perm, Mathlib.Data.Fintype.Powerset and Mathlib.Data.Finset.Max, plus local definitions for block membership, restricted listings, compatibility, fibers and the witness of nonemptiness. The fixed upstream disproof is a literature reference. This review checks the statement and its direction by reading the frozen sources.",
+        "domains": "n ranges over all naturals. r ranges over all relations Fin n → Fin n → Prop satisfying IsPartialOrder. Listings and automorphisms draw from all permutations of Fin n. Cut sets draw from all subsets of Fin (n−1).",
+        "evidence": {
+          "audit_sha256": "f0089eefcfeac140739b70db67ccfabceb79f2420bd83a11d1de5e2969a44429",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91554fcb3a107dc1f15f1268cb3417bca2322eae49bcc23937872eac3db53ea3"
+        },
+        "nonvacuity": "The identity listing is in the permutation universe and in its own fiber. Taking all available cuts yields singleton blocks for positive n, so each compatibility family contains at least that cut set. The set of fiber sizes is finite, nonempty and contains only positive sizes.",
+        "preparer": "site-publication-9f52c94cdb0d5907f01e2973ed7eebf20b865287",
+        "reviewer": "site-review-c-S29uSu7go5pjCZidQe-4OAmF3WZxMGQDVxYBiy9V8",
+        "source_sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5",
+        "target_digest": "7f006a04dadadc5951991bd752d6a326e0fe44fb5929145ff5bef015786aa312"
+      },
+      "source": {
+        "authors": [
+          "Stefan Mitrović"
+        ],
+        "locator": "arXiv:2504.20975v1, Section 5, Conjecture 5.3 and preceding paragraph, p. 24",
+        "path": "README.md",
+        "prior_credit": "Stefan Mitrović stated Conjecture 5.3. Trureturing formalized its refutation using a six-element poset made of two disjoint dual forks. It has four automorphisms and its smallest compatibility fiber has eight listings.",
+        "revision": "9f52c94cdb0d5907f01e2973ed7eebf20b865287",
+        "sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5"
+      },
+      "state": "ready",
+      "target_digest": "7f006a04dadadc5951991bd752d6a326e0fe44fb5929145ff5bef015786aa312"
     }
   }
 }
