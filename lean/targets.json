@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-230551-BE6D-MitrovicConjecture53CompatibilityFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f006a04dadadc5951991bd752d6a326e0fe44fb5929145ff5bef015786aa312",
+      "source": {
+        "revision": "9f52c94cdb0d5907f01e2973ed7eebf20b865287",
+        "path": "README.md",
+        "sha256": "9095b905dd84ff4fae73ee01227b5cd522fe40941e16546efb722d4d11dbabf5",
+        "authors": [
+          "Stefan Mitrović"
+        ],
+        "locator": "arXiv:2504.20975v1, Section 5, Conjecture 5.3 and preceding paragraph, p. 24",
+        "prior_credit": "Stefan Mitrović stated Conjecture 5.3. Trureturing formalized its refutation using a six-element poset made of two disjoint dual forks. It has four automorphisms and its smallest compatibility fiber has eight listings."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be any finite poset with $n$ elements. For each listing $\\omega$, let $\\operatorname{Comp}(P,\\omega)$ be the set of compositions of $n$ compatible with $\\omega$. Let $\\mathcal{A}_1,\\ldots,\\mathcal{A}_k$ be the distinct sets that occur as $\\omega$ ranges over all listings of $P$. For each $i$, let $l_i$ be the number of listings $\\omega$ with $\\operatorname{Comp}(P,\\omega)=\\mathcal{A}_i$.\n\nIs the number $A(P)$ of order automorphisms of $P$ equal to $\\min_{1\\le i\\le k}l_i$ for every finite poset $P$?",
+          "title": "Mitrović’s Conjecture 5.3 on compatibility fibers",
+          "value": "Automorphisms act freely on listings and preserve the full family of compatible compositions. The conjecture asks whether some fiber always consists of one automorphism orbit. The six-element counterexample has at least two orbits in every fiber."
+        },
+        "zh": {
+          "statement": "设 $P$ 是任意含 $n$ 个元素的有限偏序集。对每个列举 $\\omega$，令 $\\operatorname{Comp}(P,\\omega)$ 表示与 $\\omega$ 相容的 $n$ 的所有有序分拆组成的集合。当 $\\omega$ 遍历 $P$ 的所有列举时，设 $\\mathcal{A}_1,\\ldots,\\mathcal{A}_k$ 为出现的互不相同的集合。对每个 $i$，令 $l_i$ 表示满足 $\\operatorname{Comp}(P,\\omega)=\\mathcal{A}_i$ 的列举 $\\omega$ 的个数。\n\n对每个有限偏序集 $P$，其序自同构的个数 $A(P)$ 是否等于 $\\min_{1\\le i\\le k}l_i$？",
+          "title": "Mitrović 猜想 5.3：相容纤维的最小大小",
+          "value": "序自同构在列举上自由作用，并保持相容有序分拆的全集。该猜想询问是否总存在恰由一个自同构轨道组成的纤维。在六元素反例中，每个纤维至少包含两个轨道。"
+        }
+      }
+    }
+  }
 }
